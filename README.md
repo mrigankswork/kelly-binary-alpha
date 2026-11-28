@@ -84,7 +84,7 @@ python3 checks/realize_A_fixed_n.py 5 7 9                  # majoritarian form, 
 verdict, both checker verdicts, LRAT size and time.
 
 ## How this was made (AI-use disclosure)
-This work was done by Mrigank with substantial help from AI tools:
+This work was done with substantial help from AI tools:
 - **Claude (Anthropic)** found the SAT encodings and the human-readable proofs, wrote the Lean proofs and the
   scripts, and acted as an independent referee in separate sessions.
 - **Gemini (Google)** read the proofs and the code as a second, independent referee.
@@ -94,8 +94,7 @@ This work was done by Mrigank with substantial help from AI tools:
   corrections. After the parser fix, all 24 CNFs (n = 3–26) were re-audited, and all passed.
 
 Every claim above is backed by a machine check (Lean's kernel, or two independent LRAT checkers, one formally
-verified), and by a human-readable argument for the steps no checker covers. The human proofs were checked by the
-author with the scripts in `checks/`. No human expert has refereed the work yet.
+verified), and by a human-readable argument for the steps no checker covers. No human expert has refereed the work yet.
 
 ## License
 Code, Lean files and certificates: MIT (`LICENSE`). The text of NOTE.md and README.md: CC BY 4.0
