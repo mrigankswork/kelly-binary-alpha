@@ -1,0 +1,24 @@
+# Output of: stabilize_check.py 3 3; 3 4; 3 2; 4 3; 4 2 (run under a memory watchdog, whose summary is the first line).
+# The AssertionError at the end is the expected outcome for b=4, k=2: below the lemma's bound the pad pair is not unique.
+b=3: I_3 (n=9) 19703 vars 688936 clauses; I_4 (n=11) 19703 vars 688936 clauses
+  variable map bijective: True; clause multisets equal under the map: True
+STABILIZATION CONFIRMED for b=3, k=3 -> 4
+b=3: I_4 (n=11) 19703 vars 688936 clauses; I_5 (n=13) 19703 vars 688936 clauses
+  variable map bijective: True; clause multisets equal under the map: True
+STABILIZATION CONFIRMED for b=3, k=4 -> 5
+b=3: I_2 (n=7) 19703 vars 689099 clauses; I_3 (n=9) 19703 vars 688936 clauses
+  variable map bijective: True; clause multisets equal under the map: False
+STABILIZATION FAILED for b=3, k=2 -> 3
+b=4: I_3 (n=10) 131720 vars 5381939 clauses; I_4 (n=12) 131720 vars 5381939 clauses
+  variable map bijective: True; clause multisets equal under the map: True
+STABILIZATION CONFIRMED for b=4, k=3 -> 4
+Traceback (most recent call last):
+  File "sat/stabilize_check.py", line 58, in <module>
+    main()
+    ~~~~^^
+  File "sat/stabilize_check.py", line 43, in main
+    N = phi(M)
+  File "sat/stabilize_check.py", line 37, in phi
+    assert len(pairs) == 1, f"pad pair not unique in {M}"
+           ^^^^^^^^^^^^^^^
+AssertionError: pad pair not unique in ((0, 1, 2, 3), (0, 1, 2, 3), (0, 1, 3, 2), (0, 1, 3, 2), (2, 3, 1, 0), (2, 3, 1, 0), (3, 2, 1, 0), (3, 2, 1, 0))
