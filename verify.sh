@@ -40,8 +40,14 @@ python3 checks/bruteforce_f1.py 4 bqr+binalpha+kelly1 | tail -2
 
 if [ "${SKIP_LEAN:-0}" != 1 ]; then
   echo "== 5. Lean"
+  python3 -I scripts/lean_guard.py toolchain lean-toolchain
+  python3 -I scripts/lean_guard.py scan lean/*.lean
   lake exe cache get >/dev/null
-  lake env lean lean/KellyBinAlpha.lean
-  lake env lean lean/KellyBinAlphaGeneral.lean
+  # lake env lean only warns on sorry, so check the axiom report of each main theorem explicitly
+  for f in KellyBinAlpha KellyBinAlphaGeneral; do
+    out=$(lake env lean "lean/$f.lean")
+    echo "$out"
+    echo "$out" | python3 -I scripts/lean_guard.py axioms 1
+  done
 fi
 echo "ALL CHECKS PASSED"
